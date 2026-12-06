@@ -4,7 +4,9 @@ import { useParams } from 'react-router-dom';
 import Menusidebar from "../components/Menusidebar";
 import TracksSection from "../components/TracksSection";
 import SyncAlbumCover from "../components/SyncAlbumCover";
-function AlbumDetails( {onTrackSelect, player} ) {
+import SettingsButton from "../components/SettingsButton";
+
+function AlbumDetails({ onTrackSelect, player }) {
   const { id } = useParams();
   const [album, setAlbum] = useState(null);
 
@@ -23,7 +25,9 @@ function AlbumDetails( {onTrackSelect, player} ) {
   return (
     <div className="flex flex-row gap-50 bg-mountain min-h-screen w-full ">
 
-      <Menusidebar  />
+      <Menusidebar />
+
+
 
       <section id="album-plus-tracks-section" className="flex flex-col w-150 gap-1">
 
@@ -35,7 +39,12 @@ function AlbumDetails( {onTrackSelect, player} ) {
         <SyncAlbumCover album={album} />
       </section>
 
-      
+
+      <section>
+        <SettingsButton>
+        </SettingsButton>
+      </section>
+
 
 
     </div>

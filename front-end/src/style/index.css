@@ -3,7 +3,7 @@
 @source "../node_modules/flowbite-react";
 
 @utility bg-mountain {
-  background-image: url('../../public/img/mountain.jpg');
+  background-image: var(--app-bg, url('../../public/img/mountain.jpg'));
   background-size: cover;
   background-position: center;
 }
