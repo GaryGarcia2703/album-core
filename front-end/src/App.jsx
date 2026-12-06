@@ -4,6 +4,7 @@ import AlbumDetails from './pages/AlbumDetails'
 import Player from './components/Player'
 import GetTrack from './api/GetTrack'
 import SettingsButton from './components/SettingsButton'
+import Settings from './pages/Settings'
 
 import { Routes, Route } from "react-router-dom"
 
@@ -39,9 +40,13 @@ function App() {
 
   return (
     <>
+
     <SettingsButton />
+
       <Routes>
         <Route path='/' element={<Home />} />
+
+        <Route path='/settings' element={<Settings />} />
 
         <Route
           path='/album/:id'
