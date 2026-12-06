@@ -24,7 +24,7 @@ export function Menusidebar() {
     cargarAlbums();
   }, []);
 
-  console.log("Albums justo antes de renderizar:", Albums, Array.isArray(Albums)); // 👈 diagnóstico
+  console.log("Albums justo antes de renderizar:", Albums, Array.isArray(Albums)); 
 
   return (
     <Sidebar className="w-120 rounded-t-none! opacity-90" aria-label="Default sidebar example">
@@ -54,10 +54,12 @@ export function Menusidebar() {
                 <p className="text-xs">{album.artist}</p>
               </SidebarItem>
             ))}
-            
+
           </SidebarItemGroup>
         </section>
       </SidebarItems>
+
+      
     </Sidebar>
   );
 }

@@ -37,15 +37,10 @@ function AlbumDetails({ onTrackSelect, player }) {
         {player}
 
         <SyncAlbumCover album={album} />
+
       </section>
 
-
-      <section>
-        <SettingsButton>
-        </SettingsButton>
-      </section>
-
-
+      
 
     </div>
   );
