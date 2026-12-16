@@ -7,6 +7,7 @@
   background-size: cover;
   background-position: center;
 }
+
 @theme {
   --color-aero-blue: #4FA8E0;
   --color-aero-skyLight: #BEE6FA;
@@ -15,6 +16,7 @@
   --shadow-aero-glow: 0 0 12px rgba(79, 168, 224, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6);
   --shadow-aero-inset: inset 0 1px 2px rgba(255, 255, 255, 0.7), inset 0 -1px 2px rgba(0, 0, 0, 0.1);
   --radius-aero: 14px;
+  --shadow-aero-glass: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 14px rgba(0, 0, 0, 0.35);
 
   --animate-marquee: marquee 6s ease-in-out infinite alternate;
 
@@ -26,6 +28,10 @@
 
 @utility bg-aero-panel {
   background-image: linear-gradient(180deg, #E8F6FF 0%, #C9E9FA 100%);
+}
+
+@utility corner-button {
+  @apply fixed top-4 right-4 z-50 flex h-10 items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 text-sm font-semibold text-white shadow-aero-glass backdrop-blur-md transition hover:bg-white/20 active:scale-95 disabled:cursor-default disabled:opacity-60;
 }
 
 @utility bg-aero-glass {
