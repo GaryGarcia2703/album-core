@@ -1,0 +1,121 @@
+
+.xbox-dashboard {
+    width: 100%;
+    min-height: 450px;
+    padding: 40px;
+
+    position: relative;
+    overflow: hidden;
+
+    perspective: 1000px;
+}
+
+.xbox-header {
+    margin-bottom: 35px;
+    color: white;
+}
+
+.xbox-header span {
+    font-size: 13px;
+    opacity: 0.65;
+}
+
+.xbox-header h2 {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.xbox-menu {
+    position: relative;
+    width: 100%;
+    height: 180px;
+}
+
+.xbox-item {
+    position: absolute;
+
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    overflow: hidden;
+
+    cursor: pointer;
+
+    background: #78bd00;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+    transition:
+        left 600ms ease,
+        top 600ms ease,
+        width 600ms ease,
+        height 600ms ease,
+        transform 600ms ease,
+        opacity 400ms ease;
+}
+
+.xbox-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.xbox-item-content {
+    position: absolute;
+    inset: auto 0 0 0;
+
+    padding: 12px;
+    color: white;
+    text-align: left;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.8)
+    );
+}
+
+.xbox-item-content h3 {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.xbox-item-content p {
+    font-size: 11px;
+}
+
+.xbox-item.selected {
+    border: 2px solid rgba(255,255,255,0.7);
+}
+
+.xbox-item.secondary {
+    filter: brightness(0.85);
+}
+
+.xbox-item.secondary:hover {
+    filter: brightness(1.1);
+}
+
+.xbox-controls {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.xbox-controls button {
+    color: white;
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: rgba(0,0,0,0.25);
+}
+
+@media (max-width: 600px) {
+    .xbox-dashboard {
+        padding: 20px;
+    }
+
+    .xbox-menu {
+        transform: scale(0.75);
+        transform-origin: top left;
+        width: 130%;
+    }
+}
