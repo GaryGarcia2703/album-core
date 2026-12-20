@@ -5,12 +5,12 @@ const panels = [
     {
         title: "My Xbox",
         description: "Tu experiencia Xbox",
-        image: "/img/mountain.jpg"
+        image: "/img/bgs/mountain.jpg"
     },
     {
         title: "Games",
         description: "Explora tus juegos",
-        image: "/img/games.jpg"
+        image: "/img//bgs/background.webp"
     },
     {
         title: "Music",
@@ -42,6 +42,15 @@ function XboxCarousel() {
         );
     };
 
+    // CONFIGURACIÓN DEL CARRUSEL
+    const SELECTED_WIDTH = 390;
+    const SECONDARY_WIDTH = 300;
+
+    const INITIAL_GAP = 40;
+    const CARD_GAP = 35;
+
+    const nextPosition = INITIAL_GAP + SELECTED_WIDTH;
+
     return (
         <section className="xbox-dashboard">
 
@@ -54,13 +63,17 @@ function XboxCarousel() {
 
                 {panels.map((panel, index) => {
                     const distance = index - active;
-                    const selected = distance === 0;
 
-                    // Los elementos anteriores quedan fuera
-                    // de la zona visible.
+                    const selected = distance === 0;
                     const hidden = distance < 0;
 
                     const sidePosition = Math.max(0, distance - 1);
+
+                    // Posición horizontal de cada tarjeta
+                    const cardLeft = selected
+                        ? 0
+                        : nextPosition +
+                          sidePosition * (SECONDARY_WIDTH + CARD_GAP);
 
                     return (
                         <button
@@ -69,32 +82,24 @@ function XboxCarousel() {
                                 selected ? "selected" : "secondary"
                             }`}
                             style={{
-                                left: selected
-                                    ? "0px"
-                                    : `${210 + sidePosition * 75}px`,
+                                left: `${cardLeft}px`,
 
                                 top: selected
                                     ? "0px"
-                                    : `${15 + sidePosition * 3}px`,
-
-                                width: selected
-                                    ? "195px"
-                                    : `${145 - sidePosition * 8}px`,
-
-                                height: selected
-                                    ? "150px"
-                                    : `${115 - sidePosition * 5}px`,
+                                    : `${15 + sidePosition * 5}px`,
 
                                 zIndex: 20 - Math.abs(distance),
 
                                 opacity: hidden ? 0 : 1,
 
-                                pointerEvents: hidden ? "none" : "auto",
+                                pointerEvents: hidden
+                                    ? "none"
+                                    : "auto",
 
                                 transform: selected
                                     ? "none"
                                     : `perspective(700px) rotateY(-12deg)
-                                       scale(${1 - sidePosition * 0.05})`
+                                       scale(${1 - sidePosition * 0.04})`
                             }}
                             onClick={() => setActive(index)}
                         >
@@ -111,8 +116,13 @@ function XboxCarousel() {
             </div>
 
             <div className="xbox-controls">
-                <button onClick={prev}>❮ Previous</button>
-                <button onClick={next}>Next ❯</button>
+                <button onClick={prev}>
+                    ❮ Previous
+                </button>
+
+                <button onClick={next}>
+                    Next ❯
+                </button>
             </div>
 
         </section>

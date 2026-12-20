@@ -17,17 +17,26 @@ function Settings() {
   const [selected, setSelected] = useState(localStorage.getItem("bg") || BACKGROUNDS[0].url)
   const [saved, setSaved] = useState(false)
 
+  // aqui creo que no estoy importando la url del fondo para la pagina inicial
   function choose(url) {
     setSelected(url)   // solo marca la opción
     setSaved(false)    // hay un cambio sin guardar
   }
 
   function save() {
-    localStorage.setItem("bg", selected)
-    document.documentElement.style.setProperty("--app-bg", `url(${selected})`)
-    setSaved(true)
-  }
+    localStorage.setItem("bg", selected);
 
+    document.documentElement.style.setProperty(
+      "--app-bg",
+      `url("${selected}")`
+    );
+
+    console.log("HTML:", document.documentElement);
+    console.log("BODY:", document.body);
+    console.log("BG:", getComputedStyle(document.querySelector(".bg-mountain")).backgroundImage);
+
+    setSaved(true);
+  }
   return (
     <div className="bg-mountain min-h-screen w-full p-5 text-white">
       <button onClick={save} disabled={saved} className="corner-button group">
