@@ -24,11 +24,6 @@ export function Menusidebar() {
     cargarlbums();
   }, []);
 
-<<<<<<< HEAD
-=======
-  console.log("Albums justo antes de renderizar:", Albums, Array.isArray(Albums)); 
-
->>>>>>> 05ea636 (implementacion del boton de configuraciones)
   return (
     <Sidebar className="w-120 rounded-t-none! opacity-90" aria-label="Default sidebar example">
 
@@ -56,10 +51,6 @@ export function Menusidebar() {
                 <p className="text-xs">{album.artist}</p>
               </SidebarItem>
             ))}
-<<<<<<< HEAD
-=======
-
->>>>>>> 05ea636 (implementacion del boton de configuraciones)
           </SidebarItemGroup>
         </section>
       </SidebarItems>
