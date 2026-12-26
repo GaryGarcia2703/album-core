@@ -1,15 +1,24 @@
-import { useState } from 'react'
-import Home from './pages/Home'
+import { useState, useEffect } from 'react'
+import Home from './pages/home'
 import AlbumDetails from './pages/AlbumDetails'
 import Player from './components/Player'
 import GetTrack from './api/GetTrack'
 import SettingsButton from './components/SettingsButton'
 import Settings from './pages/Settings'
+import { applyBackground, loadBackground } from './utils/background'
 
-import { Routes, Route } from "react-router-dom"
+import { Routes, Route, useLocation } from "react-router-dom"
 
 function App() {
   const [currentTrack, setCurrentTrack] = useState(null);
+  const { pathname } = useLocation()
+
+
+  // aplica el fondo guardado cada vez que se abre la app
+  useEffect(() => {
+    applyBackground(loadBackground())
+  }, [])
+
 
   async function play(track) {
     if (!track) return
@@ -41,7 +50,7 @@ function App() {
   return (
     <>
 
-    <SettingsButton />
+      <SettingsButton />
 
       <Routes>
         <Route path='/' element={<Home />} />

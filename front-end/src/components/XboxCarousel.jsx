@@ -1,45 +1,19 @@
 import { useState } from "react";
 import "../style/XboxCarousel.css";
 
-const panels = [
-    {
-        title: "My Xbox",
-        description: "Tu experiencia Xbox",
-        image: "/img/mountain.jpg"
-    },
-    {
-        title: "Games",
-        description: "Explora tus juegos",
-        image: "/img/games.jpg"
-    },
-    {
-        title: "Music",
-        description: "Escucha tu música",
-        image: "/img/music.jpg"
-    },
-    {
-        title: "Videos",
-        description: "Tus videos favoritos",
-        image: "/img/videos.jpg"
-    },
-    {
-        title: "Settings",
-        description: "Configura tu experiencia",
-        image: "/img/settings.jpg"
-    }
-];
-
-function XboxCarousel() {
-    const [active, setActive] = useState(0);
+function XboxCarousel({ panels, initial = 0, onChange }) {
+    const [active, setActive] = useState(initial);
 
     const next = () => {
-        setActive((current) => (current + 1) % panels.length);
+        const nextIndex = (active + 1) % panels.length;
+        setActive(nextIndex);
+        onChange?.(panels[nextIndex]);
     };
 
     const prev = () => {
-        setActive((current) =>
-            (current - 1 + panels.length) % panels.length
-        );
+        const previousIndex = (active - 1 + panels.length) % panels.length;
+        setActive(previousIndex);
+        onChange?.(panels[previousIndex]);
     };
 
     return (
@@ -64,7 +38,7 @@ function XboxCarousel() {
 
                     return (
                         <button
-                            key={panel.title}
+                            key={panel.key}
                             className={`xbox-item ${
                                 selected ? "selected" : "secondary"
                             }`}
@@ -96,7 +70,10 @@ function XboxCarousel() {
                                     : `perspective(700px) rotateY(-12deg)
                                        scale(${1 - sidePosition * 0.05})`
                             }}
-                            onClick={() => setActive(index)}
+                            onClick={() => {
+                                setActive(index);
+                                onChange?.(panel);
+                            }}
                         >
                             <img src={panel.image} alt="" />
 
