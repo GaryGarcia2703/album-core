@@ -2,41 +2,31 @@ import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { Check } from "flowbite-react-icons/outline"
 import XboxCarousel from "../components/XboxCarousel"
+import { BACKGROUNDS, saveBackground, loadBackground } from "../utils/background"
 
-/* agrupar las demas imagenes de fondo aqui
- const BACKGROUNDS = [
-  { name: "Montaña", url: "/img/mountain.jpg" },
-  { name: "Aero", url: "/img/background.webp" },
-] 
+// LUEGO: hacer ruta para guardar el fondo en la base de datos
 
-    LUEGO HACER RUTA POST PARA GUARDAR EL FONDO
-*/
+const PANELS = [
+  { key: "mountain", title: "Montaña", description: "Picos nevados", image: BACKGROUNDS.mountain },
+  { key: "aero", title: "Aero", description: "Estilo Frutiger Aero", image: BACKGROUNDS.aero },
+]
 
 function Settings() {
   const navigate = useNavigate()
-  const [selected, setSelected] = useState(localStorage.getItem("bg") || BACKGROUNDS[0].url)
-  const [saved, setSaved] = useState(false)
+  const [selected, setSelected] = useState(loadBackground())   // es una clave, no una ruta
+  const [saved, setSaved] = useState(true)                      // al entrar no hay nada pendiente
+  const initial = Math.max(0, PANELS.findIndex((p) => p.key === selected))
 
-  // aqui creo que no estoy importando la url del fondo para la pagina inicial
-  function choose(url) {
-    setSelected(url)   // solo marca la opción
-    setSaved(false)    // hay un cambio sin guardar
+  function choose(panel) {
+    setSelected(panel.key)
+    setSaved(false)
   }
 
   function save() {
-    localStorage.setItem("bg", selected);
-
-    document.documentElement.style.setProperty(
-      "--app-bg",
-      `url("${selected}")`
-    );
-
-    console.log("HTML:", document.documentElement);
-    console.log("BODY:", document.body);
-    console.log("BG:", getComputedStyle(document.querySelector(".bg-mountain")).backgroundImage);
-
-    setSaved(true);
+    saveBackground(selected)
+    setSaved(true)
   }
+
   return (
     <div className="bg-mountain min-h-screen w-full p-5 text-white">
       <button onClick={save} disabled={saved} className="corner-button group">
@@ -47,8 +37,7 @@ function Settings() {
       <button onClick={() => navigate(-1)} className="mb-6 text-sm underline">← Volver</button>
       <h1 className="mb-4 text-2xl font-bold">Ajustes</h1>
 
-      <XboxCarousel />
-
+      <XboxCarousel panels={PANELS} initial={initial} onChange={choose} />
     </div>
   )
 }
