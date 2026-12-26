@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import Home from './pages/home'
+import Home from './pages/Home'
 import AlbumDetails from './pages/AlbumDetails'
 import Player from './components/Player'
 import GetTrack from './api/GetTrack'
