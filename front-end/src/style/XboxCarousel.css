@@ -1,121 +1,392 @@
+html,
+body {
+    overflow-x: hidden;
+}
 
 .xbox-dashboard {
     width: 100%;
-    min-height: 450px;
-    padding: 40px;
+    max-width: 100%;
+    min-height: 0;
+
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.xbox-menu {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ==========================================
+   XBOX 360 DASHBOARD
+========================================== */
+
+.xbox-dashboard {
+    --xbox-green: #78bd00;
+    --transition-speed: 600ms;
+
+    width: 100%;
+    min-height: 85vh;
+    padding: 45px 4%;
 
     position: relative;
     overflow: hidden;
 
-    perspective: 1000px;
+    perspective: 1400px;
+    isolation: isolate;
 }
 
+/* ==========================================
+   HEADER
+========================================== */
+
 .xbox-header {
-    margin-bottom: 35px;
+    position: relative;
+    z-index: 5;
+
+    margin-bottom: 5px;
     color: white;
 }
 
 .xbox-header span {
-    font-size: 13px;
-    opacity: 0.65;
+    display: block;
+
+    font-size: 20px;
+    letter-spacing: 1px;
+
+    opacity: 0.7;
 }
 
 .xbox-header h2 {
-    font-size: 24px;
-    font-weight: bold;
+    margin: 5px 0 0;
+
+    font-size: clamp(38px, 4vw, 55px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
 }
+
+/* ==========================================
+   CAROUSEL
+========================================== */
 
 .xbox-menu {
     position: relative;
+
     width: 100%;
-    height: 180px;
+    height: 55vh;
+    min-height: 400px;
+
+    transform-style: preserve-3d;
 }
+
+/* ==========================================
+   CARDS
+========================================== */
 
 .xbox-item {
     position: absolute;
 
-    padding: 0;
-    border: none;
-    border-radius: 5px;
-    overflow: hidden;
+    width: 300px !important;
+    height: 250px !important;
 
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+
+    overflow: hidden;
     cursor: pointer;
 
-    background: #78bd00;
+    background: var(--xbox-green);
 
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.3),
+        0 4px 10px rgba(0, 0, 0, 0.15);
+
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
 
     transition:
-        left 600ms ease,
-        top 600ms ease,
-        width 600ms ease,
-        height 600ms ease,
-        transform 600ms ease,
-        opacity 400ms ease;
+        left var(--transition-speed) cubic-bezier(.22, .61, .36, 1),
+        top var(--transition-speed) cubic-bezier(.22, .61, .36, 1),
+        width var(--transition-speed) cubic-bezier(.22, .61, .36, 1),
+        height var(--transition-speed) cubic-bezier(.22, .61, .36, 1),
+        transform var(--transition-speed) cubic-bezier(.22, .61, .36, 1),
+        opacity 400ms ease,
+        filter 400ms ease,
+        box-shadow 400ms ease;
+
+    will-change: left, top, transform;
 }
 
+/* ==========================================
+   SELECTED CARD
+========================================== */
+
+.xbox-item.selected {
+    width: 390px !important;
+    height: 330px !important;
+
+    z-index: 10;
+
+    border: 2px solid rgba(255, 255, 255, 0.9);
+
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.15),
+        0 20px 45px rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(255, 255, 255, 0.15);
+
+    filter: brightness(1.08);
+}
+
+/* ==========================================
+   IMAGES
+========================================== */
+
 .xbox-item img {
+    display: block;
+
     width: 100%;
     height: 100%;
+
     object-fit: cover;
+
+    transition:
+        transform 700ms ease,
+        filter 500ms ease;
 }
+
+.xbox-item:hover img {
+    transform: scale(1.04);
+}
+
+/* ==========================================
+   CARD CONTENT
+========================================== */
 
 .xbox-item-content {
     position: absolute;
     inset: auto 0 0 0;
 
-    padding: 12px;
+    padding: 20px 18px;
+
     color: white;
     text-align: left;
 
-    background: linear-gradient(
-        transparent,
-        rgba(0, 0, 0, 0.8)
-    );
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 0.9) 0%,
+            rgba(0, 0, 0, 0.5) 55%,
+            transparent 100%);
 }
 
 .xbox-item-content h3 {
-    font-size: 15px;
-    font-weight: bold;
+    margin: 0;
+
+    font-size: 19px;
+    font-weight: 700;
 }
 
 .xbox-item-content p {
-    font-size: 11px;
+    margin: 7px 0 0;
+
+    font-size: 13px;
+    opacity: 0.85;
 }
 
-.xbox-item.selected {
-    border: 2px solid rgba(255,255,255,0.7);
-}
+/* ==========================================
+   SECONDARY CARDS
+========================================== */
 
 .xbox-item.secondary {
-    filter: brightness(0.85);
+    filter: brightness(0.78) saturate(0.9);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
 .xbox-item.secondary:hover {
-    filter: brightness(1.1);
+    filter: brightness(1);
 }
 
+/* ==========================================
+   FOCUS
+========================================== */
+
+.xbox-item:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+    z-index: 20;
+}
+
+/* ==========================================
+   CONTROLS
+========================================== */
+
 .xbox-controls {
+    position: relative;
+    z-index: 15;
+
     display: flex;
-    gap: 15px;
-    margin-top: 30px;
+    align-items: center;
+    margin-top: 25px;
 }
 
 .xbox-controls button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 48px;
+    min-height: 42px;
+
+    padding: 10px 18px;
+
     color: white;
-    padding: 8px 14px;
-    border-radius: 20px;
-    background: rgba(0,0,0,0.25);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+
+    background: rgba(0, 0, 0, 0.3);
+
+    cursor: pointer;
+
+    transition:
+        background 200ms ease,
+        transform 200ms ease;
 }
 
-@media (max-width: 600px) {
+.xbox-controls button:hover {
+    background: rgba(120, 189, 0, 0.7);
+}
+
+.xbox-controls button:active {
+    transform: scale(0.94);
+}
+
+/* ==========================================
+   LARGE SCREENS
+========================================== */
+
+@media (min-width: 1400px) {
     .xbox-dashboard {
-        padding: 20px;
+        padding: 50px 5%;
     }
 
     .xbox-menu {
-        transform: scale(0.75);
-        transform-origin: top left;
-        width: 130%;
+        height: 60vh;
+    }
+
+    .xbox-item {
+        width: 330px !important;
+        height: 270px !important;
+    }
+
+    .xbox-item.selected {
+        width: 420px !important;
+        height: 350px !important;
+    }
+}
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 900px) {
+    .xbox-dashboard {
+        padding: 30px 4%;
+    }
+
+    .xbox-menu {
+        height: 430px;
+        min-height: 350px;
+    }
+
+    .xbox-item {
+        width: 240px !important;
+        height: 210px !important;
+    }
+
+    .xbox-item.selected {
+        width: 310px !important;
+        height: 270px !important;
+    }
+
+    .xbox-header {
+        margin-bottom: 35px;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+    .xbox-dashboard {
+        padding: 25px 15px;
+        min-height: 80vh;
+    }
+
+    .xbox-header {
+        margin-bottom: 25px;
+    }
+
+    .xbox-header span {
+        font-size: 15px;
+    }
+
+    .xbox-header h2 {
+        font-size: 35px;
+    }
+
+    .xbox-menu {
+        height: 350px;
+        min-height: 300px;
+    }
+
+    .xbox-item {
+        width: 190px !important;
+        height: 170px !important;
+    }
+
+    .xbox-item.selected {
+        width: 250px !important;
+        height: 220px !important;
+    }
+
+    .xbox-item-content {
+        padding: 13px;
+    }
+
+    .xbox-item-content h3 {
+        font-size: 15px;
+    }
+
+    .xbox-item-content p {
+        font-size: 11px;
+    }
+
+    .xbox-controls {
+        margin-top: 25px;
+        gap: 8px;
+    }
+
+    .xbox-controls button {
+        min-width: 40px;
+        min-height: 38px;
+        padding: 8px 12px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .xbox-item,
+    .xbox-item img,
+    .xbox-controls button {
+        transition: none !important;
     }
 }
