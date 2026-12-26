@@ -1,6 +1,6 @@
 export const BACKGROUNDS = {
-  mountain: "/img/bgs/mountain.jpg",
-  aero: "/img/bgs/background.webp",
+  mountain: "/img/mountain.jpg",
+  aero: "/img/background.webp",
 }
 
 export function applyBackground(key) {
